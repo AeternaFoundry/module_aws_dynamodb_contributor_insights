@@ -5,5 +5,13 @@ resource "aws_dynamodb_contributor_insights" "dynamodb_contributor_insights" {
   index_name = each.value.index_name
   mode       = each.value.mode
   region     = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
